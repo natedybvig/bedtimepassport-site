@@ -109,6 +109,24 @@
       <p class="intro">Each book holds 28 nights, four weeks of adventures grouped by region, with a hand-painted map for every week. Paperback and Kindle.</p>
 
       <div class="books">
+        <article class="book book-new">
+          <div class="cover">
+            <img src="/images/book3-cover.jpg" alt="Cover of Bedtime Passport Book 3: Puffins, Pink Lakes and a Moose Who Can Fly" width="400" height="640" onerror="this.parentNode.classList.add('no-img'); this.remove();">
+            <div class="cover-fallback" aria-hidden="true">
+              <span class="cf-series">BEDTIME PASSPORT</span>
+              <span class="cf-title">Puffins, Pink Lakes &amp; a Moose Who Can Fly</span>
+              <span class="cf-author">Daly Henrikson</span>
+            </div>
+          </div>
+          <div>
+            <p class="when" data-b3-launched="Book 3, out now">New! Book 3, coming January 1, 2027</p>
+            <h3>Puffins, Pink Lakes &amp; a Moose Who Can Fly</h3>
+            <p>Surprise a puffin on the cliffs of Ireland, float in a lake as pink as strawberry milk in Senegal, stand in the mist of the tallest waterfall on Earth, and mail a postcard at a post office under the sea.</p>
+            <a class="btn btn-blue" href="https://www.amazon.com/dp/B0HX2PMNSZ" data-b3-launched="Get it on Amazon">Pre-order the Kindle edition</a>
+            <p class="small-note" data-b3-launched="">The paperback arrives January 1.</p>
+          </div>
+        </article>
+
         <article class="book">
           <div class="cover">
             <img src="/images/book1-cover.jpg" alt="Cover of Bedtime Passport Book 1: Northern Lights, Snow Monkeys and a Moose Who Can Fly" width="400" height="600" onerror="this.parentNode.classList.add('no-img'); this.remove();">
@@ -147,12 +165,12 @@
       <div class="journey">
         <div>
           <h3>The whole journey</h3>
-          <p>Seven books and 196 nights take you to every country on Earth, with a last flight back home. Five more books are on the way in the coming months, and Mossy is rumored to be working on a bonus eighth book of special places.</p>
+          <p>Seven books and 196 nights take you to every country on Earth, with a last flight back home. <span data-b3-launched="Four">Five</span> more books are on the way in the coming months, and Mossy is rumored to be working on a bonus eighth book of special places.</p>
         </div>
         <ul class="stamps" aria-label="Books in the series">
           <li class="out">Book<br>1</li>
           <li class="out">Book<br>2</li>
-          <li>Book<br>3</li>
+          <li class="b3-stamp">Book<br>3</li>
           <li>Book<br>4</li>
           <li>Book<br>5</li>
           <li>Book<br>6</li>
@@ -227,6 +245,16 @@
     document.querySelectorAll("[data-launched]").forEach(function (el) {
       el.textContent = el.getAttribute("data-launched");
     });
+  })();
+  // Book 3: swap to "out now" wording at midnight Central, Jan 1, 2027.
+  (function () {
+    if (Date.now() < Date.parse("2027-01-01T06:00:00Z")) return;
+    document.querySelectorAll("[data-b3-launched]").forEach(function (el) {
+      var t = el.getAttribute("data-b3-launched");
+      if (t) { el.textContent = t; } else { el.remove(); }
+    });
+    var stamp = document.querySelector(".b3-stamp");
+    if (stamp) stamp.classList.add("out");
   })();
 </script>
 </body>

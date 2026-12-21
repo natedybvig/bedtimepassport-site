@@ -152,6 +152,8 @@ p { margin: 0 0 1rem; }
 .book .when { font-family: var(--type); font-size: .95rem; color: var(--gold); margin-bottom: .4rem; }
 .book h3 { font-size: 1.45rem; color: var(--passport); }
 .book p { color: var(--muted); font-size: 1.05rem; }
+.book-new { grid-column: 1 / -1; max-width: 46rem; }
+.book .small-note { font-size: .9rem; margin-top: .5rem; }
 .book .btn { margin-top: .3rem; font-size: 1rem; padding: .6rem 1.1rem; }
 
 .journey { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid rgba(31,58,95,.18); display: grid; grid-template-columns: .75fr 1.25fr; gap: 2.5rem; align-items: center; }
