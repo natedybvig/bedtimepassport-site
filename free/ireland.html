@@ -104,15 +104,20 @@
     <p class="off">Goggles off.</p>
     <div class="seed"><h2>Dream Seed (read slowly as the lights go out)</h2><p>Close your eyes and sit by the glowing turf fire. The storyteller’s voice is soft and low, rolling like the sea. The fire crackles, slowly, slowly, and the story goes on and on, softer and softer, until it is only a warm hum.</p></div>
     <section class="end">
-      <h2>Book 3 is on its way</h2>
-      <p>27 more nights are coming in <i>Puffins, Pink Lakes &amp; a Moose Who Can Fly</i>, from the windmills of the Netherlands to the singing whales of Tonga. We’ll email you the day it comes out.</p>
+      <h2 data-out="27 more nights are waiting">Book 3 is on its way</h2>
+      <p><span data-out="The rest of the trip is in">27 more nights are coming in</span> <i>Puffins, Pink Lakes &amp; a Moose Who Can Fly</i>, from the windmills of the Netherlands to the singing whales of Tonga. <span data-out="Out now in paperback and Kindle.">We’ll email you the day it comes out.</span></p>
       <p>New to the series? Start at the beginning. Paperback and Kindle.</p>
       <div class="btns">
-        <a class="btn btn-gold" href="https://www.amazon.com/dp/B0HS95VHGN">Get Book 1 on Amazon</a>
+        <a class="btn btn-gold" href="https://www.amazon.com/dp/B0HX2PMNSZ">See Book 3 on Amazon</a>
+        <a class="btn btn-line" href="https://www.amazon.com/dp/B0HS95VHGN">Get Book 1 on Amazon</a>
         <a class="btn btn-line" href="https://www.amazon.com/dp/B0HS9MV5TW">Get Book 2 on Amazon</a>
       </div>
     </section>
     <footer>© 2026 Daly Henrikson · <a href="/">bedtimepassport.com</a></footer>
   </div>
+  <script>
+    // Book 3: swap to "out now" wording at midnight Central, Jan 1, 2027.
+    if (Date.now() >= Date.parse("2027-01-01T06:00:00Z")) document.querySelectorAll("[data-out]").forEach(function (e) { e.textContent = e.getAttribute("data-out"); });
+  </script>
 </body>
 </html>
